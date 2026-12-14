@@ -48,7 +48,7 @@ function renderLogin(message = '') {
     app.innerHTML = `
     <main class="center">
       <div class="card narrow login">
-        <div class="brandline">${logoHtml()}<h1>${esc(CFG.ACADEMY_NAME || '학습관리')}</h1></div>
+        <div class="brandline">${logoHtml()}<h1 class="brandname">${esc(CFG.ACADEMY_NAME || '학습관리')}</h1></div>
         <div class="seg" role="tablist">
           <button type="button" data-mode="student" class="${mode === 'student' ? 'on' : ''}">학생</button>
           <button type="button" data-mode="parent" class="${mode === 'parent' ? 'on' : ''}">학부모</button>
@@ -141,7 +141,7 @@ function renderHome() {
   let adminTab = sessionStorage.getItem('adminTab') || 'manage';
   app.innerHTML = `
   <header class="top">
-    <div class="brandline">${logoHtml()}<b>${esc(CFG.ACADEMY_NAME || '학습관리')}</b></div>
+    <div class="brandline">${logoHtml()}<b class="brandname">${esc(CFG.ACADEMY_NAME || '학습관리')}</b></div>
     <div class="who">
       <span>${esc(p.name)} <span class="muted">${ROLE_NAME[p.role]}</span></span>
       <button class="btn ghost sm" id="btnPw">비밀번호</button>

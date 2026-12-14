@@ -9,7 +9,7 @@ window.APP_CONFIG = {
   // 로그인용 내부 주소. manage-users.ts 의 LOGIN_DOMAIN 과 같아야 해요. 바꾸지 않는 걸 권해요.
   LOGIN_DOMAIN: "hakwon.app",
 
-  ACADEMY_NAME: "○○학원",
-  BRAND_COLOR: "#1F4E8C",   // ← 로고 색 코드로 바꾸세요 (예: "#E85D2A")
+  ACADEMY_NAME: "퍼스트학원",
+  BRAND_COLOR: "#B1202B",   // 로고의 빨간색
   LOGO: "icons/logo.png",   // icons 폴더에 logo.png 를 넣으면 화면 위에 보여요
 };

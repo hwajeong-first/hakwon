@@ -1,5 +1,5 @@
 :root {
-  --brand: #1F4E8C;
+  --brand: #B1202B;
   --ink: #1B2430;
   --muted: #5B6573;
   --line: #E1E5EB;
@@ -70,6 +70,9 @@ legend { font-size: 13px; padding: 0 4px; display: flex; gap: 8px; align-items: 
 }
 .brandline { display: flex; align-items: center; gap: 10px; }
 .logo { height: 34px; width: auto; }
+.login .logo { height: 56px; }
+/* 로고에 학원 이름이 들어 있으니, 로고가 보이면 글자 이름은 화면에서 숨김 (읽어주기 기능용으로는 남김) */
+.logo + .brandname { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .who { display: flex; align-items: center; gap: 4px; font-size: 14px; }
 .login .brandline { justify-content: center; margin-bottom: 14px; }
 

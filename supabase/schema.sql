@@ -347,3 +347,7 @@ end $$;
 revoke all on all tables in schema public from anon;
 grant select, insert, update, delete on all tables in schema public to authenticated;
 grant execute on all functions in schema public to authenticated;
+-- 계정 관리 서버 함수(manage-users)가 표를 읽고 쓸 수 있게
+grant usage on schema public to service_role;
+grant all on all tables in schema public to service_role;
+grant execute on all functions in schema public to service_role;

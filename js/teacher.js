@@ -233,7 +233,7 @@ async function tabHomework(box, cls, roster) {
     $$('[data-confirm-all]', box).forEach((b) => b.addEventListener('click', guard(async () => {
       const a = list.find((x) => x.id === b.dataset.confirmAll);
       const sids = a.assignment_students.filter((x) => x.done_at && !x.confirmed_at).map((x) => x.student_id);
-      if (!sids.length) { toast('확인할 학생이 없어요'); return; }
+      if (!sids.length) { toast('아직 "했어요" 체크한 학생이 없어요'); return; }
       await setConfirm(a.id, sids, true);
       toast(`${sids.length}명 확인 완료`);
     })));
