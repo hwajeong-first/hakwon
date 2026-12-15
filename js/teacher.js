@@ -106,6 +106,24 @@ async function renderClass(el, cls, tab = sessionStorage.getItem('classTab') || 
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+// 과제 상태가 바뀌면 위쪽 반 버튼의 숫자도 바로 맞춰 줌 (최근 14일 기준)
+function refreshClassIcons(cid, list) {
+  const btn = document.querySelector(`.classbtn[data-cid="${cid}"]`);
+  if (!btn) return;
+  const since = Date.now() - 14 * 86400000;
+  let wait = 0, todo = 0;
+  list.filter((a) => new Date(a.created_at).getTime() >= since).forEach((a) => {
+    a.assignment_students.forEach((x) => {
+      if (x.done_at && !x.confirmed_at) wait++;
+      if (!x.done_at && !x.confirmed_at) todo++;
+    });
+  });
+  const [icW, icT] = btn.querySelectorAll('.ic');
+  if (!icW || !icT) return;
+  icW.className = `ic ${wait ? 'info' : 'off'}`; icW.innerHTML = `${iconCheck}${wait}`;
+  icT.className = `ic ${todo ? 'warn' : 'off'}`; icT.innerHTML = `${iconClock}${todo}`;
+}
+
 // ---------- 과제 ----------
 async function tabHomework(box, cls, roster) {
   loading(box);
@@ -170,6 +188,7 @@ async function tabHomework(box, cls, roster) {
         }).join('') : '<li class="muted pad">아직 낸 과제가 없어요.</li>'}
       </ul>`;
     bind();
+    refreshClassIcons(cls.id, list);
   };
 
   const reload = async () => {
