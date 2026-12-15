@@ -1,6 +1,6 @@
 // 휴대폰 앱(PWA)용: 화면 파일만 저장해 두고, 학습 데이터는 항상 새로 받아와요.
 // 앱을 고친 뒤 배포할 때 VERSION 숫자를 하나 올려 주세요.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const FILES = [
   './', './index.html', './style.css', './config.js', './manifest.webmanifest',
   './js/app.js', './js/core.js', './js/family.js', './js/teacher.js', './js/admin.js',
